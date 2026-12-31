@@ -11,5 +11,30 @@ conn = psycopg.connect(
 
 
 # BEGIN (write your solution here)
+def add_movies(conn):
+    movies = [
+        ("Godfather", 1972, 175),
+        ("The Green Mile", 1999, 189),
+    ]
 
+    with conn.cursor() as cur:
+        cur.executemany(
+            """
+            INSERT INTO movies (title, release_year, duration)
+            VALUES (%s, %s, %s)
+            """,
+            movies,
+        )
+
+
+def get_all_movies(conn):
+    with conn.cursor() as cur:
+        cur.execute(
+            """
+            SELECT id, title, release_year, duration
+            FROM movies
+            ORDER BY id
+            """
+        )
+        return cur.fetchall()
 # END
